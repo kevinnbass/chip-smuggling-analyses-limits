@@ -1,0 +1,134 @@
+{
+ "depue": {
+  "uuids": 121,
+  "alibaba": 90,
+  "alibaba_sources": [
+   "macrogrants/bcacdwk-KernelSchema"
+  ],
+  "observations": 133,
+  "pairs": 48,
+  "region_tagged": 48,
+  "by_region": {
+   "Ulanqab": 40,
+   "Shanghai": 8
+  },
+  "cluster_labels": {
+   "asi-wlcb-lj-01": 15,
+   "asi-sh-ai-infra-lj-01": 8,
+   "asi-wlcb-ai-infra-lj-01": 25
+  },
+  "n_cluster_labels": 3,
+  "directories": [
+   "aka-cuda-operators-20261030"
+  ],
+  "hosts_with_l20d": 48,
+  "linked_to_profiler": 1,
+  "site_confirmed": 0,
+  "sighting_files": 38,
+  "selection_log_cards": 38,
+  "padded_names": 4,
+  "named_and_tagged": 3,
+  "named_and_tagged_clusters": [
+   "asi-wlcb-lj-01"
+  ],
+  "profiler_files": 201,
+  "profiler_id_pairs": [
+   [
+    "0x26BA10DE",
+    "0x3182"
+   ]
+  ],
+  "families": {
+   "B300": 102,
+   "B200": 15,
+   "GB200": 4
+  },
+  "other_groups": {
+   "Harbin Institute of Technology": 6,
+   "JD.com / Academic Collaborator": 8,
+   "UCAS-associated": 8,
+   "UEStC-associated": 4,
+   "openEuler report": 1,
+   "Peking University": 4
+  },
+  "serials": 9,
+  "serials_region_tagged": 0,
+  "serial_families": [
+   "B200"
+  ]
+ },
+ "model": {
+  "as_published": [
+   294087,
+   662048,
+   1592327
+  ],
+  "det10": [
+   791137,
+   1240966,
+   1961538
+  ],
+  "det25": [
+   404019,
+   662057,
+   1320466
+  ],
+  "det50": [
+   261143,
+   467624,
+   1123014
+  ],
+  "det80": [
+   202573,
+   395695,
+   1050459
+  ],
+  "no_megaspeed": [
+   246226,
+   548002,
+   1331260
+  ],
+  "shared_errors": [
+   199033,
+   595599,
+   1902767
+  ],
+  "footnote_10_60": [
+   330234,
+   708960,
+   1604221
+  ],
+  "detection_median": 0.2835,
+  "corr": 0.0051
+ },
+ "customs": {
+  "nov12": {
+   "2025 Q4": {
+    "assumed_diverted": 1044795.7000000002,
+    "total": 2091785.0,
+    "share": 0.49947566312981506
+   },
+   "2026 Q2": {
+    "assumed_diverted": 1271550.0,
+    "total": 2706192.8,
+    "share": 0.46986674415806595
+   }
+  },
+  "dec9": {
+   "2025 Q4": {
+    "assumed_diverted": 891891.3,
+    "total": 2037396.0,
+    "share": 0.4377604059299223
+   },
+   "2026 Q2": {
+    "assumed_diverted": 1174382.6,
+    "total": 2777741.0,
+    "share": 0.4227833336513376
+   }
+  },
+  "change_2025Q4": -0.14634861150366538
+ },
+ "blackwell_units_customs_2026Q2": 322284.69999999995,
+ "two_cases_share": 0.8936170212765957,
+ "two_cases_share_chips": 0.8280254777070064
+}

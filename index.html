@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Where the smuggling analyses could be wrong</title>
+<meta name="claude:search" content="A one-page figure on the weak points of two analyses of Nvidia chips smuggled into China. The left half traces how Will DePue's evidence for Blackwell chips in mainland China narrows from 121 GPU IDs to none confirmed on site, and lists the four inferences it rests on. The right half shows how Epoch AI's 0.66 million estimate moves under its own assumptions. Each point quotes the sources' own text, code or evidence files. Also called a limitations chart or critique of chip smuggling estimates.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one exhibit sheet split down the middle, one analysis per side: a chart of how far the evidence
+   reaches, then the inferences it leans on, then which way it could be wrong. Single light theme by choice. */
+:root {
+  color-scheme: light;
+  --plane: #e9edf1; --sheet: #ffffff; --ink: #14202e; --ink-2: #51606f; --rule: #cfd6dd; --grid: #e7e7e7; --axis: #c2c2c2;
+  --est: #257de0; --est-tint: #b6d5f8; --wash: #f3f6f9;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--plane); color: var(--ink); font: 400 14.5px/1.45 var(--body); padding: 24px 16px; }
+.sheet { max-width: 1280px; margin: 0 auto; background: var(--sheet); border-top: 6px solid var(--ink); padding: 30px 36px 24px; display: flex; flex-direction: column; gap: 22px; }
+.kicker { font: 600 13px/1 var(--display); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 10px; }
+h1 { font: 700 42px/1.05 var(--display); margin: 0 0 12px; text-wrap: balance; }
+.lede { font-size: 18.5px; line-height: 1.42; margin: 0; max-width: 64em; }
+.lede b { font-weight: 600; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; border-top: 1px solid var(--rule); padding-top: 18px; }
+.col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.col + .col { border-left: 1px solid var(--rule); padding-left: 40px; }
+h2 { font: 700 25px/1.1 var(--display); margin: 0 0 3px; text-wrap: balance; }
+h3 { font: 700 16px/1.2 var(--display); margin: 0 0 8px; letter-spacing: .01em; }
+.sub { color: var(--ink-2); margin: 0; font-size: 13.5px; }
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.versus div { background: var(--wash); padding: 11px 13px; }
+.tag { display: block; font: 600 11.5px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 7px; }
+blockquote { margin: 0; font-style: italic; font-size: 15.5px; line-height: 1.36; }
+/* chart A */
+.frow { display: grid; grid-template-columns: 46% minmax(0, 1fr); gap: 0 14px; align-items: center; padding: 5px 0; outline: none; }
+.frow:focus-visible, .erow:focus-visible { box-shadow: inset 0 0 0 2px var(--est); }
+.frow span { font-size: 13.5px; line-height: 1.3; }
+.ftrack { position: relative; height: 20px; margin-right: 34px; }
+.fbar { position: absolute; left: 0; top: 2px; height: 16px; background: var(--est); border-radius: 0 4px 4px 0; min-width: 2px; }
+.ftrack b { position: absolute; top: 0; transform: translateX(7px); font: 600 15px/20px var(--body); font-variant-numeric: tabular-nums; }
+/* inference list */
+.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+.chain li { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 0 12px; align-items: start; }
+.chip { font: 600 11px/1 var(--display); letter-spacing: .07em; text-transform: uppercase; padding: 5px 0; text-align: center; border: 1.5px solid var(--ink); border-radius: 3px; margin-top: 1px; }
+.chip.no { background: var(--ink); color: #fff; }
+.chain b { display: block; font: 600 15px/1.25 var(--body); margin-bottom: 2px; }
+.chain p, .dir p, .pts p { margin: 0; font-size: 13.5px; line-height: 1.42; }
+code { font: 500 12.5px/1 var(--mono); background: var(--wash); padding: 1px 2px; border-radius: 2px; }
+.dir { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dir div { border-top: 2px solid var(--ink); padding-top: 8px; }
+.dir b { display: block; font: 700 14.5px/1.2 var(--display); margin-bottom: 4px; }
+/* chart B */
+.erow { display: grid; grid-template-columns: 214px minmax(0, 1fr) 132px; gap: 0 12px; align-items: center; padding: 4px 0; border-top: 1px solid var(--grid); outline: none; }
+.erow.sep { border-top: 1px solid var(--axis); }
+.erow.pub .ewho b { font-weight: 700; }
+.ewho b { display: block; font: 600 14px/1.2 var(--body); }
+.ewho span { display: block; color: var(--ink-2); font-size: 12px; line-height: 1.25; }
+.plot { position: relative; height: 38px; }
+.g { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+.g:first-child { background: var(--axis); }
+.ref { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px dashed var(--ink-2); }
+.bar, .dot { position: absolute; top: 50%; }
+.bar { height: 6px; margin-top: -3px; border-radius: 3px; background: var(--est); }
+.dot { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: var(--est); box-shadow: 0 0 0 2px var(--sheet); }
+.eval b { font: 600 15px/1.2 var(--body); font-variant-numeric: tabular-nums; }
+.eval em { display: block; font-style: normal; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.axis { display: grid; grid-template-columns: 214px minmax(0, 1fr) 132px; gap: 0 12px; border-top: 1px solid var(--axis); }
+.axis .t { position: relative; height: 40px; }
+.axis .t span { position: absolute; top: 5px; transform: translateX(-50%); font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.axis .t span:first-child { transform: none; }
+.axis .t span:last-child { transform: translateX(-100%); }
+.axis .t i { position: absolute; top: 22px; left: 0; font-style: normal; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.reflab { font-size: 12px; color: var(--ink-2); margin: 0 0 4px; }
+.reflab i { display: inline-block; width: 16px; border-top: 1.5px dashed var(--ink-2); vertical-align: middle; margin-right: 6px; }
+.pts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+.pts b { display: block; font: 700 14.5px/1.2 var(--display); margin-bottom: 3px; }
+.band { border-top: 1px solid var(--rule); padding-top: 16px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 40px; }
+.band ul { margin: 0; padding-left: 18px; }
+.band li { margin-bottom: 5px; font-size: 13.5px; }
+.band p { margin: 0; font-size: 13.5px; }
+footer { border-top: 1px solid var(--rule); padding-top: 11px; color: var(--ink-2); font-size: 12px; line-height: 1.5; }
+footer p { margin: 0 0 4px; }
+#tip { position: fixed; z-index: 5; max-width: 360px; background: var(--ink); color: #fff; font-size: 12.5px; line-height: 1.4; padding: 8px 10px; border-radius: 4px; pointer-events: none; opacity: 0; transition: opacity .1s; }
+#tip.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #tip { transition: none; } }
+@media (max-width: 980px) {
+  .sheet { padding: 22px 18px; } h1 { font-size: 31px; } .lede { font-size: 16.5px; }
+  .cols, .band { grid-template-columns: 1fr; gap: 26px 0; } .col + .col { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 20px; }
+}
+@media (max-width: 560px) {
+  .versus, .dir, .pts { grid-template-columns: 1fr; } .frow { grid-template-columns: 1fr; gap: 2px; }
+  .erow, .axis { grid-template-columns: 1fr; gap: 2px; } .axis > div:first-child, .axis > div:last-child { display: none; }
+  .chain li { grid-template-columns: 1fr; gap: 4px; } .chip { width: 86px; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header>
+  <p class="kicker">Evidence check &middot; 14 December 2026</p>
+  <h1>Where the two main smuggling analyses could be wrong</h1>
+  <p class="lede">Will DePue says Nvidia's Blackwell chips sit in mainland China. Epoch AI's central estimate is that 0.66 million H100-equivalents were smuggled in by the end of 2025. <b>Both may be right, and neither is settled.</b> DePue's location rests on three cluster names in one repository that now returns a 404. Epoch's number moves 3-fold with one assumption.</p>
+</header>
+
+<div class="cols">
+<section class="col" aria-labelledby="h-depue">
+  <div><h2 id="h-depue">Will DePue: are the chips really in mainland China?</h2><p class="sub">Checkpoint Forensics 2, 12 December 2026, and its evidence packet</p></div>
+  <div class="versus">
+    <div><span class="tag">What his post says</span><blockquote>&ldquo;direct evidence of Blackwell clusters inside mainland China&rdquo;</blockquote></div>
+    <div><span class="tag">What his report says</span><blockquote>&ldquo;the names are not proof of location&rdquo;</blockquote></div>
+  </div>
+  <div>
+    <h3>How far the location evidence reaches</h3>
+    <div class="funnel"><div class="frow" tabindex="0" data-tip="121 distinct GPU UUIDs in the evidence packet: 102 classed B300, 15 B200, 4 GB200."><div class="ftrack"><i class="fbar" style="width:100.00%"></i><b style="left:100.00%">121</b></div><span>Blackwell-class GPU IDs found in public logs</span></div><div class="frow" tabindex="0" data-tip="All 90 come from macrogrants/bcacdwk-KernelSchema, DePue&#x27;s copy of bcacdwk/KernelSchema, which returned HTTP 404 on 12 Dec 2026."><div class="ftrack"><i class="fbar" style="width:74.38%"></i><b style="left:74.38%">90</b></div><span>from one repository attributed to Alibaba, now a 404</span></div><div class="frow" tabindex="0" data-tip="40 tagged asi-wlcb (read as Ulanqab) and 8 tagged asi-sh (read as Shanghai), across three cluster labels; 42 have no tag."><div class="ftrack"><i class="fbar" style="width:39.67%"></i><b style="left:39.67%">48</b></div><span>beside a worker name that carries a region tag</span></div><div class="frow" tabindex="0" data-tip="3 of the 48 are also among the 38 cards in the driver&#x27;s selection logs, all of which report the name NVIDIA L20D. All three carry the label asi-wlcb-lj-01."><div class="ftrack"><i class="fbar" style="width:2.48%"></i><b style="left:2.48%">3</b></div><span>of those, also named &ldquo;NVIDIA L20D&rdquo; in a second set of logs</span></div><div class="frow" tabindex="0" data-tip="DePue reports that one UUID, 153af237, matches a profiler capture by its kernel names and timings. The report: We found no such link for any other UUID, and none for Shanghai."><div class="ftrack"><i class="fbar" style="width:0.83%"></i><b style="left:0.83%">1</b></div><span>matched to a profiler file that reports a B300 ID</span></div><div class="frow" tabindex="0" data-tip="The report: Confirming where any of these GPUs sits would require the operator’s records."><div class="ftrack"><b style="left:0.00%">0</b></div><span>confirmed by a site record or by the operator</span></div></div>
+  </div>
+  <div>
+    <h3>Four steps between the logs and &ldquo;mainland Blackwell clusters&rdquo;</h3>
+    <ol class="chain">
+      <li><span class="chip">Inferred</span><div><b>The logs are Alibaba's.</b><p>All 90 IDs come from one repository under a personal account, <code>bcacdwk</code>, not <code>alibaba</code>, and all 133 sightings sit in one folder labelled <code>20261030</code>. The repository was still a 404 on 14 December. The public copy is DePue's own, one new commit: &ldquo;the parent commit was not saved&rdquo;.</p></div></li>
+      <li><span class="chip">Inferred</span><div><b>&ldquo;L20D&rdquo; means B300.</b><p>All 48 worker names contain <code>l20d</code>, and 3 of the IDs also report the name &ldquo;NVIDIA L20D&rdquo;. The B300 ID is in separate profiler files that &ldquo;contain no UUIDs&rdquo;, where &ldquo;one field reports the PCI device ID of NVIDIA’s China-market L20 while another reports the ID of a B300&rdquo;. In its favour, he reports that those files show compute capability 10.3 where an L20 has 8.9, and that an Alibaba repository's documentation names L20D for B300.</p></div></li>
+      <li><span class="chip">Inferred</span><div><b><code>wlcb</code> and <code>sh</code> mean Ulanqab and Shanghai.</b><p>Read from Alibaba Cloud's region names. The 48 IDs sit under 3 cluster labels. The report does not establish &ldquo;who chose the names they report&rdquo;.</p></div></li>
+      <li><span class="chip no">Not shown</span><div><b>These machines trained a model.</b><p>&ldquo;we have not tied any training run to the machines in Alibaba’s logs&rdquo;. Alibaba's Qwen4 carries the GB200/GB300 layout; all 90 logged IDs are classed B300.</p></div></li>
+    </ol>
+  </div>
+  <div>
+    <h3>Which way could it be wrong?</h3>
+    <div class="dir">
+      <div><b>Fewer chips in China than the names suggest</b><p>A cluster label is not an address. His November report: &ldquo;Blackwell systems can be rented from data centers outside China.&rdquo; His totals &ldquo;do not distinguish owned from rented capacity&rdquo;.</p></div>
+      <div><b>Far more than he counts</b><p>His 27,000 to 40,000 mainland GPUs come from a simulation that &ldquo;is not in the evidence packet&rdquo;. A separate trade scenario of his, which overlaps it, gives 107,000. Epoch's customs file allocates 322,000 Blackwell GPUs to China through June 2026.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="col" aria-labelledby="h-epoch">
+  <div><h2 id="h-epoch">Epoch AI: is the number really 0.66 million?</h2><p class="sub">Smuggling model, 29 April 2026, and customs allocation, revised 9 December 2026</p></div>
+  <div>
+    <h3>The same estimate under its own weak assumptions</h3>
+    <p class="reflab"><i></i>published median, 0.66M. Bars are 90% ranges. Chips smuggled through 2025, million H100e. The last two rows are our count from Epoch's customs file, not its model.</p>
+    <div class="chartb"><div class="erow pub" tabindex="0" data-tip="Epoch&#x27;s code run unchanged: 5th, 50th and 95th percentiles. The report prints 0.66M (0.29 to 1.6M)."><div class="ewho"><b>As published</b><span>detection rate 10% to 80%</span></div><div class="plot" aria-hidden="true"><i class="g" style="left:0.00%"></i><i class="g" style="left:25.00%"></i><i class="g" style="left:50.00%"></i><i class="g" style="left:75.00%"></i><i class="g" style="left:100.00%"></i><i class="ref" style="left:33.10%"></i><i class="bar" style="left:14.70%;width:64.91%"></i><i class="dot" style="left:33.10%"></i></div><div class="eval"><b>0.66M</b> <em>(0.29 to 1.59)</em></div></div><div class="erow " tabindex="0" data-tip="Detection rate held at 10%, nothing else changed."><div class="ewho"><b>If 10% of smuggling is detected</b><span>the low end of its own range</span></div><div class="plot" aria-hidden="true"><i class="g" style="left:0.00%"></i><i class="g" style="left:25.00%"></i><i class="g" style="left:50.00%"></i><i class="g" style="left:75.00%"></i><i class="g" style="left:100.00%"></i><i class="ref" style="left:33.10%"></i><i class="bar" style="left:39.56%;width:58.52%"></i><i class="dot" style="left:62.05%"></i></div><div class="eval"><b>1.24M</b> <em>(0.79 to 1.96)</em></div></div><div class="erow " tabindex="0" data-tip="Detection rate held at 80%, nothing else changed."><div class="ewho"><b>If 80% is detected</b><span>the high end of its own range</span></div><div class="plot" aria-hidden="true"><i class="g" style="left:0.00%"></i><i class="g" style="left:25.00%"></i><i class="g" style="left:50.00%"></i><i class="g" style="left:75.00%"></i><i class="g" style="left:100.00%"></i><i class="ref" style="left:33.10%"></i><i class="bar" style="left:10.13%;width:42.39%"></i><i class="dot" style="left:19.78%"></i></div><div class="eval"><b>0.40M</b> <em>(0.20 to 1.05)</em></div></div><div class="erow " tabindex="0" data-tip="The Megaspeed case removed from the observed cases; same draws otherwise. Epoch&#x27;s code draws it between zero and 50,000 chips."><div class="ewho"><b>Without the Megaspeed case</b><span>our test: the case set to zero</span></div><div class="plot" aria-hidden="true"><i class="g" style="left:0.00%"></i><i class="g" style="left:25.00%"></i><i class="g" style="left:50.00%"></i><i class="g" style="left:75.00%"></i><i class="g" style="left:100.00%"></i><i class="ref" style="left:33.10%"></i><i class="bar" style="left:12.31%;width:54.25%"></i><i class="dot" style="left:27.40%"></i></div><div class="eval"><b>0.55M</b> <em>(0.25 to 1.33)</em></div></div><div class="erow " tabindex="0" data-tip="The same 60/40 blend with the two halves paired by rank. Epoch&#x27;s code says the estimates are positively correlated; in its draws their correlation is 0.005 (Pearson)."><div class="ewho"><b>If its halves err together</b><span>perfect rank correlation, our test</span></div><div class="plot" aria-hidden="true"><i class="g" style="left:0.00%"></i><i class="g" style="left:25.00%"></i><i class="g" style="left:50.00%"></i><i class="g" style="left:75.00%"></i><i class="g" style="left:100.00%"></i><i class="ref" style="left:33.10%"></i><i class="bar" style="left:9.95%;width:85.19%"></i><i class="dot" style="left:29.78%"></i></div><div class="eval"><b>0.60M</b> <em>(0.20 to 1.90)</em></div></div><div class="erow sep" tabindex="0" data-tip="B200 + B300 + H100-class rows less H800, China, through 2025, in the file fetched 17 Nov 2026."><div class="ewho"><b>Customs count, 12 Nov file</b><span>our count from Epoch's trade data</span></div><div class="plot" aria-hidden="true"><i class="g" style="left:0.00%"></i><i class="g" style="left:25.00%"></i><i class="g" style="left:50.00%"></i><i class="g" style="left:75.00%"></i><i class="g" style="left:100.00%"></i><i class="ref" style="left:33.10%"></i><i class="dot" style="left:52.24%"></i></div><div class="eval"><b>1.04M</b></div></div><div class="erow " tabindex="0" data-tip="The same count in the file fetched 14 Dec 2026: -15% in one revision."><div class="ewho"><b>Customs count, 9 Dec file</b><span>the same count after Epoch revised it</span></div><div class="plot" aria-hidden="true"><i class="g" style="left:0.00%"></i><i class="g" style="left:25.00%"></i><i class="g" style="left:50.00%"></i><i class="g" style="left:75.00%"></i><i class="g" style="left:100.00%"></i><i class="ref" style="left:33.10%"></i><i class="dot" style="left:44.59%"></i></div><div class="eval"><b>0.89M</b></div></div>
+      <div class="axis"><div></div><div class="t"><span style="left:0.00%">0</span><span style="left:25.00%">0.5</span><span style="left:50.00%">1</span><span style="left:75.00%">1.5</span><span style="left:100.00%">2</span><i>million H100e</i></div><div></div></div>
+    </div>
+  </div>
+  <div class="pts">
+    <div><b>One input moves it 3-fold</b><p>The share of smuggling ever detected: 10% to 80%. Epoch: &ldquo;the available evidence does not allow us to choose between them with confidence&rdquo;.</p></div>
+    <div><b>The report and the code disagree</b><p>On the detection rate, the text says 10 to 80% (median 25%), a footnote 10 to 60%, and the code 10 to 80% (median 28%). On how accurate reports are, the footnote says 80% and the code about 90%. The effect is small: the footnote's detection range alone gives 0.71M.</p></div>
+    <div><b>Two cases carry 89% of the alleged total</b><p>Supermicro and Megaspeed, by H100e (83% by chip count). Epoch already lets Megaspeed be anywhere from zero to 50,000 chips. Nvidia's chief executive, under oath: &ldquo;I do not believe Megaspeed diverted chips to China.&rdquo; He added: &ldquo;we want to get to the bottom of it ourselves&rdquo;.</p></div>
+    <div><b>The customs count is a remainder, and it moves</b><p>&ldquo;Any lawful hardware that this removal misses is therefore counted as diverted chips.&rdquo; One revision of Epoch's file moved our count of that remainder by 15%.</p></div>
+  </div>
+  <div>
+    <h3>Which way could it be wrong?</h3>
+    <div class="dir">
+      <div><b>Too high</b><p>The cases are allegations, &ldquo;largely not yet proven in a court of law&rdquo;. Lawful chips can be counted as diverted; Pilz and Khan's low case for 2026 assumes &ldquo;part of Epoch’s customs-based estimate is legal RTX sales&rdquo;.</p></div>
+      <div><b>Too low</b><p>&ldquo;some, probably most, smuggling goes undetected&rdquo;. In trade records, &ldquo;Goods undeclared on both sides remain invisible.&rdquo; The model stops at the end of 2025.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="band">
+  <div>
+    <h3>What would settle it</h3>
+    <ul>
+      <li>The operator's own records. DePue: &ldquo;Confirming where any of these GPUs sits would require the operator’s records.&rdquo;</li>
+      <li>Board serial numbers, for tracing buyers: &ldquo;Serial numbers could help the U.S. Commerce Department or NVIDIA trace the original purchasers.&rdquo; His logs hold nine, and &ldquo;none is among the 48 with regional names&rdquo;.</li>
+      <li>Site-level evidence. Epoch: &ldquo;The most useful check would be dated evidence of where chips are actually deployed&rdquo;.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>What still stands</h3>
+    <p>The Institute for Progress reproduced DePue's starting-weight patterns for three of his first eleven models: two on a Blackwell chip, one on an older H200. A Taiwan court ruling of 13 October quotes an indictment that 74 B300 servers were resold to China and records the defendant's admission; the trial was then pending. These support use and smuggling. They give neither a site nor a total.</p>
+  </div>
+</div>
+
+<footer>
+  <p><b>Sources.</b> Will DePue, &ldquo;Checkpoint Forensics 2&rdquo; and its evidence packet (12 Dec 2026), his post on X of the same day, and his report of 12 Nov 2026. Epoch AI, &ldquo;Diversion and resale&rdquo; (29 Apr 2026), its published model code, and its AI chip imports data and methodology (files of 12 Nov and 9 Dec 2026). Pilz and Khan, Center for Technology &amp; Statecraft (3 Dec 2026). Institute for Progress verification repository. Keelung District Court, ruling 115 Sheng 900 (13 Oct 2026). Senate Banking Committee hearing, machine transcript (3 Dec 2026).</p>
+  <p><b>Checks.</b> Every quotation was found by script in a saved copy of its source. The counts on the left were made from DePue's own evidence files. The ranges on the right come from rerunning Epoch's published code with one input changed at a time. An independent checker went through 21 of the claims against the same files and supported 21; it also caught all 3 false claims planted to test it. A second check read the final text: it supported 11 of the 11 claims added since, caught 3 more planted ones, and its corrections to the wording were made.</p>
+</footer>
+</main>
+<div id="tip" role="status"></div>
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  function show(el, x, y) {
+    tip.textContent = el.getAttribute('data-tip'); tip.classList.add('on');
+    var r = tip.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+    tip.style.left = Math.max(8, Math.min(x + 14, vw - r.width - 8)) + 'px';
+    tip.style.top = Math.max(8, Math.min(y + 16, vh - r.height - 8)) + 'px';
+  }
+  function hide() { tip.classList.remove('on'); }
+  document.querySelectorAll('[data-tip]').forEach(function (el) {
+    el.addEventListener('mousemove', function (e) { show(el, e.clientX, e.clientY); });
+    el.addEventListener('mouseleave', hide);
+    el.addEventListener('focus', function () { var r = el.getBoundingClientRect(); show(el, r.left + 20, r.bottom - 10); });
+    el.addEventListener('blur', hide);
+  });
+})();
+</script>
+</body>
+</html>

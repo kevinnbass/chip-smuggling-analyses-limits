@@ -1,0 +1,71 @@
+id	quotation	where	address	saved_utc
+D01	Checkpoint Forensics 2: Mainland Blackwell Clusters, Disguised B300s, and Six Chinese AI Labs		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D02	The regional evidence is a machine name, not a site visit.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D03	no other record we found places a machine in a city		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D04	Confirming where any of these GPUs sits would require the operator’s records.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D05	Affiliations with universities and companies locate people, not machines.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D06	we have not tied any training run to the machines in Alibaba’s logs		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D07	The records do not show how the chips were obtained, and the names are not proof of location.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D08	The profiler files discussed below contain no UUIDs, so they cannot be joined to a region directly.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D09	The selection logs and the profiler files are different records, and neither shows who chose the name.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D10	The Monte Carlo simulation behind these figures is not in the evidence packet		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D11	they do not distinguish owned from rented capacity		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D12	the specially configured AMD alternative described in November applies here as well		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D14	asi-wlcb- | Ulanqab, Inner Mongolia | 40		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D15	asi-sh- | Shanghai | 8		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D16	No regional tag | Unknown | 42		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D17	in one new commit ( 3b565254 ); the parent commit was not saved.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D18	Regional names and separate profiler files cannot establish a physical site or identify the chip behind each UUID.	DePue's evidence packet, file README.md	https://unemploymentlabs.com/checkpoint-forensics-2/evidence.zip	2026-12-14T12:42:35Z
+D19	No fleet inventory follows from these scenarios.	DePue's evidence packet, file README.md	https://unemploymentlabs.com/checkpoint-forensics-2/evidence.zip	2026-12-14T12:42:35Z
+D20	No site or stock, provider, project, rental, trade, geographic or inherited training assignments.	DePue's evidence packet, file model/inputs.json	https://unemploymentlabs.com/checkpoint-forensics-2/evidence.zip	2026-12-14T12:42:35Z
+D21	bcacdwk/KernelSchema,2026-12-12T03:12:16.040541+00:00,404	DePue's evidence packet, file records/watch.csv	https://unemploymentlabs.com/checkpoint-forensics-2/evidence.zip	2026-12-14T12:42:35Z
+D22	A 404 can follow a deletion, a rename or a change in access, and it does not give a reason.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D23	gives a median of about 277,000 GPUs worldwide, about 107,000 of them on the mainland		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D24	direct evidence of Blackwell clusters inside mainland China	Will DePue's post on X	https://x.com/willdepue/status/2131865781931753511	2026-12-13
+D25	which is why we read wlcb and sh as those cities		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D26	We reproduced the reported starting-weight patterns for three of the eleven models from the study.		https://github.com/institute-for-progress/checkpoint-forensics-verification-public	2026-12-13T23:43:03Z
+D27	Documentation names L20A for GB200 and L20D for B300		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D28	Our model places about 40,000 of these GPUs on the mainland, or about 27,000 without assumed expansion at unnamed mainland clouds.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D29	Serial numbers could help the U.S. Commerce Department or NVIDIA trace the original purchasers.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D30	We are not confident in these estimates.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D32	Blackwell systems can be rented from data centers outside China.		https://unemploymentlabs.com/checkpoint-forensics	2026-11-20T13:41:01Z
+E01	the available evidence does not allow us to choose between them with confidence		https://epoch.ai/publications/chip-smuggling	2026-12-14T12:03:54Z
+E02	We consider a wide range of detection rates (90% CI: 10–80%; median 25%		https://epoch.ai/publications/chip-smuggling	2026-12-14T12:03:54Z
+E03	the detection rate is between 10-60% (90% CI), with a median of 24.5%		https://epoch.ai/publications/chip-smuggling	2026-12-14T12:03:54Z
+E04	We assume reporting is accurate with a median of 80%		https://epoch.ai/publications/chip-smuggling	2026-12-14T12:03:54Z
+E05	diversion_accuracy = RNG.beta(16, 2, N)  # median ~90%		https://raw.githubusercontent.com/epoch-research/ai-chip-counts/HEAD/scripts/v_diversion_and_resale.py	2026-12-14T12:10:21Z
+E06	diversion_detection = lognormal_from_ci(0.10, 0.80, credibility=90)		https://raw.githubusercontent.com/epoch-research/ai-chip-counts/HEAD/scripts/v_diversion_and_resale.py	2026-12-14T12:10:21Z
+E07	so the estimates are positively correlated — combining them should NOT		https://raw.githubusercontent.com/epoch-research/ai-chip-counts/HEAD/scripts/v_diversion_and_resale.py	2026-12-14T12:10:21Z
+E08	the allegations are largely not yet proven in a court of law		https://epoch.ai/publications/chip-smuggling	2026-12-14T12:03:54Z
+E09	some, probably most, smuggling goes undetected by journalists and authorities		https://epoch.ai/publications/chip-smuggling	2026-12-14T12:03:54Z
+E10	This figure is neither a ceiling nor a floor on actual smuggling.		https://epoch.ai/publications/chip-smuggling	2026-12-14T12:03:54Z
+E11	Any lawful hardware that this removal misses is therefore counted as diverted chips.		https://epoch.ai/data/ai-chip-imports-documentation/methodology	2026-12-14T12:03:54Z
+E12	Goods undeclared on both sides remain invisible.		https://epoch.ai/data/ai-chip-imports-documentation/methodology	2026-12-14T12:03:54Z
+E13	Chip content is the weakest step.		https://epoch.ai/data/ai-chip-imports-documentation/methodology	2026-12-14T12:03:54Z
+E14	The reported intervals do not quantify uncertainty from incorrect customs declarations.		https://epoch.ai/data/ai-chip-imports-documentation/methodology	2026-12-14T12:03:54Z
+E15	The most useful check would be dated evidence of where chips are actually deployed		https://epoch.ai/data/ai-chip-imports-documentation/methodology	2026-12-14T12:03:54Z
+E16	China’s global-pool arrivals in 2026Q3 rise from 37,000 to 55,000 H100e, against 73,000 at 1.20×.		https://epoch.ai/data/ai-chip-imports-documentation/methodology	2026-12-14T12:03:54Z
+E17	I do not believe Megaspeed diverted chips to China.		https://longscribe.com/transcripts/jensen-huang-senate-banking-hearing-export-controls-december-3-2026	2026-12-04T04:45:39Z
+E18	part of Epoch’s customs-based estimate is legal RTX sales		https://techstatecraft.org/compute/	2026-12-05T17:55:28Z
+E19	Megaspeed 8 | Diversion | 50k 9 | ~111k		https://epoch.ai/publications/chip-smuggling	2026-12-14T12:03:54Z
+E20	Totals |  | ~157k | ~282k		https://epoch.ai/publications/chip-smuggling	2026-12-14T12:03:54Z
+E21	Supermicro | Diversion | ~80k | ~141k		https://epoch.ai/publications/chip-smuggling	2026-12-14T12:03:54Z
+D33	It does not establish where any chip physically sits, how the chips were obtained, or who chose the names they report.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D34	非法轉售出口B300伺服器計74台至中國		https://judgment.judicial.gov.tw/FJUD/data.aspx?id=KLDM%2C115%2C%E8%81%B2%2C900%2C20261013%2C1&ot=in&ty=JD	2026-11-26T14:51:39Z
+D35	時表示坦承 犯行		https://judgment.judicial.gov.tw/FJUD/data.aspx?id=KLDM%2C115%2C%E8%81%B2%2C900%2C20261013%2C1&ot=in&ty=JD	2026-11-26T14:51:39Z
+D36	one field reports the PCI device ID of NVIDIA’s China-market L20 while another reports the ID of a B300		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D37	The same files report 148 SMs and compute capability 10.3; an L20 has compute capability 8.9.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D38	2026-10-30,386,Dataset label,48 B300 IDs paired with regional worker names	DePue's evidence packet, file records/timeline.csv	https://unemploymentlabs.com/checkpoint-forensics-2/evidence.zip	2026-12-14T12:42:35Z
+D39	We reproduced the study’s embedding matches for DeepSeek-V3-Base on a H200 and DeepSeek-V4-Flash on a B200. We also reproduced the same embedding correlations for MiniMax-M3 on B200.		https://github.com/institute-for-progress/checkpoint-forensics-verification-public	2026-12-13T23:43:03Z
+D40	"message"": ""Not Found"", ""documentation_url"": ""https://docs.github.com/rest/repos/repos#get-a-repository"", ""status"": ""404"		https://api.github.com/repos/bcacdwk/KernelSchema	2026-12-14T12:55:21Z
+D41	"type"": ""User"		https://api.github.com/users/bcacdwk	2026-12-14T12:55:21Z
+D42	Archived mirror of bcacdwk/KernelSchema (HTTP 404 on GitHub as of 2026-12-11; rescued from commit b6ee0dac08ab)		https://api.github.com/repos/macrogrants/bcacdwk-KernelSchema	2026-12-14T12:55:23Z
+D43	lists 38 Alibaba-linked cards, all reporting the name “NVIDIA L20D”		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D44	so the two should agree		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D45	目前尚在審理中		https://judgment.judicial.gov.tw/FJUD/data.aspx?id=KLDM%2C115%2C%E8%81%B2%2C900%2C20261013%2C1&ot=in&ty=JD	2026-11-26T14:51:39Z
+D46	We found no such link for any other UUID, and none for Shanghai.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D47	They belong to GPUs already counted among the 121, and none is among the 48 with regional names.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+D48	It overlaps with the estimate in Table 5, cannot be added to it, and is not independent confirmation of it.		https://unemploymentlabs.com/checkpoint-forensics-2	2026-12-13T23:43:16Z
+E22	d2_chips = RNG.uniform(0, 50_000, N)		https://raw.githubusercontent.com/epoch-research/ai-chip-counts/HEAD/scripts/v_diversion_and_resale.py	2026-12-14T12:10:21Z
+E23	we want to get to the bottom of it ourselves		https://longscribe.com/transcripts/jensen-huang-senate-banking-hearing-export-controls-december-3-2026	2026-12-04T04:45:39Z
+E24	Our low case of 70,000 B300e assumes smuggling mostly stopped after June, and part of Epoch’s customs-based estimate is legal RTX sales		https://techstatecraft.org/compute/	2026-12-05T17:55:28Z
